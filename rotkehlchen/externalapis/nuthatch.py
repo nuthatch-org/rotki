@@ -17,6 +17,9 @@ if TYPE_CHECKING:
 
 
 NUTHATCH_PAGINATION_LIMIT: Final = 1000
+# Chains the adapter is registered on. One nest process serves several chains on the same
+# endpoint and tells them apart by the `chainid` query parameter.
+NUTHATCH_SUPPORTED_CHAINS: Final = (ChainID.ETHEREUM, ChainID.BASE, ChainID.BINANCE_SC)
 # A nest runs on the user's own machine, so this only keeps a sync from flooding it.
 NUTHATCH_RATE_LIMIT_RPS: Final = 50.0
 NUTHATCH_RATE_LIMIT_BURST: Final = 50

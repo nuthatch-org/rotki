@@ -8,7 +8,7 @@ from rotkehlchen.chain.evm.types import string_to_evm_address
 from rotkehlchen.chain.structures import TimestampOrBlockRange
 from rotkehlchen.db.settings import CachedSettings
 from rotkehlchen.errors.misc import RemoteError
-from rotkehlchen.externalapis.nuthatch import Nuthatch
+from rotkehlchen.externalapis.nuthatch import NUTHATCH_SUPPORTED_CHAINS, Nuthatch
 from rotkehlchen.tests.utils.factories import make_evm_address, make_evm_tx_hash
 from rotkehlchen.tests.utils.mock import MockResponse
 from rotkehlchen.types import ChainID
@@ -31,6 +31,23 @@ def test_nuthatch_url_and_params(nuthatch: Nuthatch) -> None:
         api_key=nuthatch.default_api_key,
         chain_id=ChainID.ETHEREUM,
     ) == {'module': 'account', 'action': 'txlist', 'chainid': '1'}
+
+
+@pytest.mark.parametrize(('chain_id', 'serialized'), [
+    (ChainID.ETHEREUM, '1'),
+    (ChainID.BASE, '8453'),
+    (ChainID.BINANCE_SC, '56'),
+])
+def test_nuthatch_chain_param(nuthatch: Nuthatch, chain_id: ChainID, serialized: str) -> None:
+    """One nest endpoint serves every chain and tells them apart by chainid."""
+    assert NUTHATCH_SUPPORTED_CHAINS.count(chain_id) == 1
+    assert nuthatch._get_url(chain_id=chain_id) == 'http://127.0.0.1:8288/api'
+    assert nuthatch._build_query_params(
+        module='account',
+        action='txlist',
+        api_key=nuthatch.default_api_key,
+        chain_id=chain_id,
+    ) == {'module': 'account', 'action': 'txlist', 'chainid': serialized}
 
 
 def test_nuthatch_refusal_raises(nuthatch: Nuthatch) -> None:

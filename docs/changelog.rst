@@ -3,6 +3,7 @@ Changelog
 =========
 
 * :bug:`-` Venice DIEM collateral locks and unlocks are now informational events because the locked sVVV remains in the wallet.
+* :feature:`-` A self-hosted nuthatch nest can now also be used as an indexer for Base and BNB Smart Chain. Put Nuthatch in the chain's indexer order, the same way as for Ethereum, and one nest can serve all three chains.
 * :feature:`-` A self-hosted nuthatch nest can now be used as an Ethereum indexer. Set its address under Settings > RPC Nodes > Nuthatch nest and put Nuthatch in Ethereum's indexer order. rotki then asks the nest for transactions, internal transactions and token transfers, and falls back to the next indexer for anything the nest has not indexed.
 * :bug:`-` With a crypto main currency such as ETH or BTC, historical fiat prices in that currency are now found by inverting the crypto price in fiat. Before, fiat received in a profit and loss report was valued at zero, fiat spent was reported as a missing price, and snapshot exports used a rate of one.
 * :bug:`-` Bitpanda history queries now save each page as it arrives, so a failure part way through no longer throws away the history already fetched.

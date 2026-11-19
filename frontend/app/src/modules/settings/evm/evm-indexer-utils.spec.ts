@@ -47,9 +47,12 @@ describe('evm-indexer-utils', () => {
       expect(optimism.itemDataForId(EvmIndexer.ROUTESCAN)).toBeUndefined();
     });
 
-    it('should offer a self-hosted nuthatch nest on ethereum only', () => {
-      expect(getAvailableIndexersForChain('eth').itemDataForId(EvmIndexer.NUTHATCH)).toBeDefined();
-      expect(getAvailableIndexersForChain('optimism').itemDataForId(EvmIndexer.NUTHATCH)).toBeUndefined();
+    it.each(['eth', 'base', 'binance_sc'])('should offer a self-hosted nuthatch nest on %s', (chain) => {
+      expect(getAvailableIndexersForChain(chain).itemDataForId(EvmIndexer.NUTHATCH)).toBeDefined();
+    });
+
+    it.each(['optimism', 'gnosis', 'scroll'])('should not offer a self-hosted nuthatch nest on %s', (chain) => {
+      expect(getAvailableIndexersForChain(chain).itemDataForId(EvmIndexer.NUTHATCH)).toBeUndefined();
     });
 
     it('should offer only blockscout on scroll', () => {
